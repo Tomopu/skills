@@ -1,14 +1,14 @@
 {
-  "name": "dev-harness",
-  "description": "個人開発の全プロジェクトに共通する Claude Code 用スキル",
+  "name": "tomopu",
+  "description": "Tomopu's Skills",
   "owner": {
     "name": "Tomopu"
   },
   "plugins": [
     {
-      "name": "dev-harness",
+      "name": "tomopu",
       "source": "./",
-      "description": "ゴールの決め方・UI デザインの基準・特許の事前確認・検証と報告の決まり"
+      "description": "個人開発で毎日使っているスキル。デザインの好み、特許の事前確認、検証の決まりをまとめたもの"
     }
   ]
 }

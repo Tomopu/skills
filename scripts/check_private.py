@@ -6,7 +6,7 @@
 
 形で分かるもの（電話番号、メール、住所、鍵、手元のパス）は下の PATTERNS で調べる。
 人名や取引先名は形では分からないので、1行に1語ずつ、手元のファイルに書いておく:
-    ~/.config/dev-harness/private-terms.txt   （リポジトリには入れない）
+    ~/.config/tomopu-skills/private-terms.txt   （リポジトリには入れない）
 一覧に無い人名は見つけられない。push の前に、差分を読んで確かめること。
 """
 import os
@@ -16,7 +16,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-TERMS = Path(os.environ.get("DEV_HARNESS_TERMS", Path.home() / ".config/dev-harness/private-terms.txt"))
+TERMS = Path(os.environ.get("TOMOPU_SKILLS_TERMS", Path.home() / ".config/tomopu-skills/private-terms.txt"))
 PATTERNS = {
     "電話番号": r"(?<![\d.-])(?:\+81[-\s]?\d{1,4}|0\d{1,4})[-\s(]\d{1,4}[-\s)]\d{3,4}(?![\d-])|(?<!\d)0[789]0\d{8}(?!\d)",
     "郵便番号": r"〒\s*\d{3}-?\d{4}",

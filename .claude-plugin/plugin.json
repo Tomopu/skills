@@ -1,7 +1,7 @@
 {
-  "name": "dev-harness",
-  "version": "0.1.0",
-  "description": "個人開発で全プロジェクトに共通して使う、ゴールの決め方・UI デザインの基準・特許の事前確認・検証と報告の決まり",
+  "name": "tomopu",
+  "version": "0.2.0",
+  "description": "個人開発で毎日使っているスキル。デザインの好み、特許の事前確認、検証の決まりをまとめたもの",
   "author": { "name": "Tomopu" },
-  "repository": "https://github.com/Tomopu/dev-harness"
+  "repository": "https://github.com/Tomopu/skills"
 }

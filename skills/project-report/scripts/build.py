@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """python3 build.py <報告書のフォルダ> [画像の細かさ dpi]
-body.py を PDF にし、はみ出し・説明の下の余白・画像・リンク・残った【要確認】を調べ、pages/ に1ページずつの画像を作る。"""
+body.py を PDF にし、はみ出し・説明の下の余白・画像の破損・残った【要確認】を調べ、pages/ に1ページずつの画像を作る。"""
 import sys,os,json,html,re,shutil,subprocess as S,tempfile,pathlib
 K=pathlib.Path(__file__).resolve().parent; sys.path.insert(0,str(K)); import parts
 D=pathlib.Path(sys.argv[1]).resolve(); C=json.load(open(D/'report.json')); parts.setup(str(D),C); g={k:v for k,v in vars(parts).items() if not k.startswith('_')}; g['__file__']=str(D/'body.py'); exec(compile((D/'body.py').read_text(),'body.py','exec'),g)
@@ -17,6 +17,9 @@ with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as t:
     o=['--headless=new','--disable-gpu',f'--user-data-dir={t}','--no-first-run','--virtual-time-budget=8000']; d=S.run([B,*o,'--dump-dom',chk.as_uri()],capture_output=True,text=True,timeout=90).stdout; m=re.search(r'<pre id="?R"?>(.*?)</pre>',d,re.S); r=[x for x in html.unescape(m.group(1)).split('\n') if x] if m else ['検査を実行できなかった']
     S.run([B,*o,'--no-pdf-header-footer',f'--print-to-pdf={D/(N+".pdf")}',h.as_uri()],check=True,stdout=S.DEVNULL,stderr=S.DEVNULL,timeout=90)
 chk.unlink(); t=re.sub('<[^>]+>','\n',''.join(P)); W={'【要確認】':'未記入','本人':'本人と書いている','著者':'著者と書いている'}; r+=[f'{v}: {t.count(k)}か所' for k,v in W.items() if k in t]
+J=sorted(x for x in (D/'img').rglob('*') if x.suffix.lower() in ('.jpg','.jpeg'))      # 末尾が壊れた JPEG（右下の角が欠けて見える）
+if J and shutil.which('djpeg'): r+=[f'JPEG が壊れている（別の Python で保存し直す）: {x.relative_to(D)}' for x in J if S.run(['djpeg','-outfile',os.devnull,str(x)],capture_output=True).stderr]
+elif J: r.append('（参考）djpeg が無いため、JPEG の破損は調べていない')
 for p in P:      # 短く言い切った文が3つ続く所
     for q in re.findall(r'<p[^>]*>(.*?)</p>',p,re.S):
         s=[x for x in re.sub('<[^>]+>','',q).split('。') if x]

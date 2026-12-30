@@ -28,13 +28,16 @@ description: 個人開発の全プロジェクトに共通する土台。アプ�
 
 大きな作業では [templates/goal.md](templates/goal.md) を使う。小さな修正では頭の中で確かめるだけでよい。合格ラインに届くまでは、報告せずに自分で直して測り直す。
 
+新しく作り始める時は、**最初のファイルを作る前に Git の準備を済ませる**（手順は [references/working.md](references/working.md) の「Git と公開」）。途中から入ったプロジェクトで Git が使われていなければ、作業の前に知らせる。
+
 ## 2. 必要なものだけ読む
 
 | 場面 | 読むもの |
 |---|---|
 | 公開する可能性のあるアプリに、機能・操作・演出を足す | [references/patent.md](references/patent.md)。**実装の前に**読む |
 | 画面、アイコン、図、動き、音を作る・直す | [references/design.md](references/design.md) |
-| 実装・検証・報告・Git・文章 | [references/working.md](references/working.md) |
+| 報告書、README、資料、説明文など、日本語の文章を書く・直す | [references/writing.md](references/writing.md)。**書き始める前に**読む |
+| 実装・検証・報告・Git | [references/working.md](references/working.md) |
 | フィードバックを受けた、好みを覚えてほしいと言われた | [references/updating.md](references/updating.md) |
 
 公開するかどうかが分からない時は、公開するものとして扱う。
@@ -45,4 +48,5 @@ description: 個人開発の全プロジェクトに共通する土台。アプ�
 - [ ] 依頼された項目を1つずつ照らし合わせ、漏れがない
 - [ ] 画面があるなら、design.md の「見せる前の確認」を済ませた
 - [ ] 公開するアプリなら、足した機能の特許確認が記録されている
+- [ ] 文章を渡すなら、画像の説明と表まで含めて writing.md の「書いた後の確認」を済ませた
 - [ ] 確かめていないこと、残っている問題を報告に書いた

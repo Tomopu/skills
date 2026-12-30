@@ -12,8 +12,13 @@ Claude に細かい手順は渡さず、**ゴールと評価方法を決め、�
 | [`design.md`](skills/tomopu/references/design.md) | 余白、角丸、文字、アイコン、色、動き |
 | [`patent.md`](skills/tomopu/references/patent.md) | 機能を実装する前の、特許・意匠・商標の調べ方 |
 | [`working.md`](skills/tomopu/references/working.md) | 検証、報告、Git、文章の決まり |
+| [`writing.md`](skills/tomopu/references/writing.md) | 日本語の文章と、画像の載せ方の決まり |
 | [`updating.md`](skills/tomopu/references/updating.md) | 新しいフィードバックの足し方 |
-| [`core.md`](hooks/core.md) | セッションの開始時に毎回読み込む7行 |
+| [`core.md`](hooks/core.md) | セッションの開始時に毎回読み込む8行 |
+
+### 開発完了報告書のスキル
+
+[`project-report`](skills/project-report/SKILL.md) は、開発が終わった時に、成果と課題をまとめた報告書（A4 横の PDF）を作る。「報告書を作って」と頼むと動く。はっきり呼びたい時は `/tomopu:project-report` と打つ。
 
 ## 入れ方
 
